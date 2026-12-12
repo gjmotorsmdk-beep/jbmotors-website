@@ -1,0 +1,21 @@
+{
+  "name": "GJ Motors - JCB 3DX Parts",
+  "short_name": "GJ Motors",
+  "description": "Check stock and offer prices for genuine JCB 3DX parts at GJ Motors, Medak, and send a part photo on WhatsApp.",
+  "lang": "te",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffc20e",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Check stock", "short_name": "Stock", "url": "./?source=app#search", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Send part photo", "short_name": "Photo", "url": "./?source=app#send", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
