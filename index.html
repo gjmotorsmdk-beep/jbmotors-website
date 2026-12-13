@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GJ Motors website</title>
-<meta name="claude:search" content="Bilingual Telugu and English website for a JCB 3DX spare parts shop. Visitors check stock and MRP prices for about 600 parts, search by part number, and send a part photo that is matched against the shop's part pictures before it goes to WhatsApp with the machine model and year. Yellow and black construction-machine look with product photos, like a local auto parts store site.">
+<meta name="claude:search" content="Bilingual Telugu and English website for a JCB 3DX spare parts shop. Visitors see a labelled drawing of where parts fit on the machine, check stock and MRP prices for about 600 parts, search by part number, and send a part photo that is matched against the shop's part pictures before it goes to WhatsApp with the machine model and year. Yellow and black construction-machine look with product photos, like a local auto parts store site.">
 <meta name="description" content="GJ Motors, Medak: genuine JCB 3DX spare parts, oils, cutter kits and tyres. Send a part photo on WhatsApp for price and stock. WhatsApp open 24/7.">
 <meta property="og:title" content="GJ Motors | JCB 3DX spare parts, Medak">
 <meta property="og:description" content="Genuine JCB 3DX parts, oils, cutter kits and tyres. Send a part photo on WhatsApp: +91 83283 68878.">
@@ -116,6 +116,15 @@ nav a{text-decoration:none}nav a:hover{color:var(--r)}
 
 /* stock */
 .stock{background:var(--soft)}
+.fig{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 28px;align-items:center;background:var(--card);border:3px solid var(--k);border-radius:20px;padding:clamp(12px,2.5vw,24px)}
+@media(max-width:820px){.fig{grid-template-columns:minmax(0,1fr)}}
+.fsvg{background:linear-gradient(#eaf5fb,#fff 70%);border-radius:14px;padding:8px 8px 0}
+.fig svg{width:100%;height:auto;display:block}
+.mk circle{fill:#e5195c;stroke:#fff;stroke-width:4}.mk text{fill:#fff;font:700 24px Inter,sans-serif;text-anchor:middle}
+.fnote{margin:0;padding:4px 4px 8px;font-size:13px;color:#666}
+.flist{margin:0;padding:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+.flist li{counter-increment:f;display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:1.45}
+.flist li::before{content:counter(f);flex:none;width:26px;height:26px;border-radius:50%;background:#e5195c;color:#fff;font:700 14px/26px Inter,sans-serif;text-align:center}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .cat{background:var(--card);border-radius:16px;padding:18px 20px;border:1px solid var(--line)}
 .cat b{display:block;font-size:19px;margin-bottom:4px}
@@ -271,7 +280,64 @@ footer{background:#000;color:#aaa;padding:22px max(5vw,16px);font-size:14px;text
 
 <section class="stock band">
  <div class="w">
-  <div class="head"><h2><span lang="te">మా దగ్గర దొరికేవి</span><span lang="en">What we stock</span></h2></div>
+  <div class="head"><div><h2><span lang="te">JCB 3DX లో ఏ భాగం ఎక్కడ</span><span lang="en">Where each part fits on a JCB 3DX</span></h2><p><span lang="te">నంబర్ చూసి మీకు కావాల్సిన భాగం ఏ వైపు ఉంటుందో తెలుసుకోండి.</span><span lang="en">Match the number to see which area of the machine each part comes from.</span></p></div></div>
+  <div class="fig">
+   <div class="fsvg">
+    <svg viewBox="0 0 1000 500" role="img" aria-labelledby="figt">
+     <title id="figt">Backhoe loader drawing with numbered part areas</title>
+     <line x1="0" y1="470" x2="1000" y2="470" stroke="#8a7a5a" stroke-width="4"/>
+     <ellipse cx="480" cy="474" rx="430" ry="10" fill="#000" opacity=".12"/>
+     <path d="M775 322 L805 300 L895 112 L866 96 Z" fill="#ffc20e" stroke="#121212" stroke-width="4" stroke-linejoin="round"/>
+     <line x1="792" y1="284" x2="852" y2="162" stroke="#9aa3ab" stroke-width="13" stroke-linecap="round"/>
+     <line x1="792" y1="284" x2="822" y2="222" stroke="#5c646b" stroke-width="15" stroke-linecap="round"/>
+     <path d="M866 98 L896 94 L966 358 L940 368 Z" fill="#ffc20e" stroke="#121212" stroke-width="4" stroke-linejoin="round"/>
+     <line x1="900" y1="132" x2="948" y2="300" stroke="#9aa3ab" stroke-width="10" stroke-linecap="round"/>
+     <path d="M932 352 L988 360 L978 428 L924 420 Z" fill="#ffc20e" stroke="#121212" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M924 420 L930 440 L940 422 L948 442 L958 424 L966 444 L978 428 Z" fill="#3a3a3a"/>
+     <path d="M758 330 L792 330 L822 452 L790 456 Z" fill="#e0a800" stroke="#121212" stroke-width="4" stroke-linejoin="round"/>
+     <rect x="776" y="452" width="62" height="12" rx="3" fill="#3a3a3a"/>
+     <rect x="210" y="318" width="565" height="58" rx="8" fill="#ffc20e" stroke="#121212" stroke-width="4"/>
+     <path d="M178 332 L194 254 L432 238 L442 332 Z" fill="#ffc20e" stroke="#121212" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M188 268 L184 326" stroke="#121212" stroke-width="3"/><path d="M200 266 L196 326" stroke="#121212" stroke-width="3"/>
+     <rect x="250" y="262" width="120" height="10" rx="4" fill="#121212" opacity=".55"/><rect x="250" y="282" width="120" height="10" rx="4" fill="#121212" opacity=".55"/>
+     <rect x="398" y="196" width="12" height="46" rx="3" fill="#3a3a3a"/>
+     <rect x="430" y="128" width="208" height="22" rx="5" fill="#ffc20e" stroke="#121212" stroke-width="4"/>
+     <rect x="446" y="150" width="174" height="170" fill="#cfe6f2" stroke="#121212" stroke-width="6"/>
+     <line x1="533" y1="150" x2="533" y2="320" stroke="#121212" stroke-width="5"/>
+     <path d="M470 280 Q500 250 520 280 L520 318 L470 318 Z" fill="#3a3a3a" opacity=".6"/>
+     <path d="M470 284 L472 314 L150 388 L128 362 Z" fill="#ffc20e" stroke="#121212" stroke-width="4" stroke-linejoin="round"/>
+     <line x1="340" y1="350" x2="200" y2="356" stroke="#9aa3ab" stroke-width="11" stroke-linecap="round"/>
+     <line x1="340" y1="350" x2="270" y2="353" stroke="#5c646b" stroke-width="13" stroke-linecap="round"/>
+     <path d="M40 330 Q90 316 142 330 L152 440 L58 452 Q30 400 40 330 Z" fill="#ffc20e" stroke="#121212" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M58 452 L64 468 L76 450 L84 468 L96 448 L104 466 L116 446 L124 464 L136 444 L144 462 L152 440 Z" fill="#3a3a3a"/>
+     <circle cx="270" cy="414" r="56" fill="#1e1e1e"/><circle cx="270" cy="414" r="26" fill="#ffc20e" stroke="#121212" stroke-width="4"/>
+     <circle cx="640" cy="398" r="72" fill="#1e1e1e"/><circle cx="640" cy="398" r="34" fill="#ffc20e" stroke="#121212" stroke-width="4"/>
+     <g fill="#333"><circle cx="792" cy="306" r="8"/><circle cx="881" cy="104" r="8"/><circle cx="952" cy="362" r="8"/><circle cx="462" cy="298" r="8"/></g>
+     <g class="mk">
+      <g transform="translate(310 300)"><circle r="21"/><text y="8">1</text></g>
+      <g transform="translate(842 192)"><circle r="21"/><text y="8">2</text></g>
+      <g transform="translate(96 392)"><circle r="21"/><text y="8">3</text></g>
+      <g transform="translate(500 350)"><circle r="21"/><text y="8">4</text></g>
+      <g transform="translate(640 398)"><circle r="21"/><text y="8">5</text></g>
+      <g transform="translate(578 215)"><circle r="21"/><text y="8">6</text></g>
+      <g transform="translate(925 245)"><circle r="21"/><text y="8">7</text></g>
+      <g transform="translate(806 400)"><circle r="21"/><text y="8">8</text></g>
+     </g>
+    </svg>
+    <p class="fnote"><span lang="te">సూచన కోసం గీసిన చిత్రం</span><span lang="en">Drawing for reference</span></p>
+   </div>
+   <ol class="flist">
+    <li><span lang="te"><b>ఇంజిన్:</b> గాస్కెట్లు, వాటర్ పంప్, థర్మోస్టాట్, ఫ్యూయల్ ఫిల్టర్</span><span lang="en"><b>Engine:</b> gaskets, water pump, thermostat, fuel filter</span></li>
+    <li><span lang="te"><b>హైడ్రాలిక్ సిలిండర్లు:</b> సీల్ కిట్లు, హోస్‌లు</span><span lang="en"><b>Hydraulic cylinders:</b> seal kits, hoses</span></li>
+    <li><span lang="te"><b>ముందు బకెట్:</b> కట్టర్ కిట్ (బకెట్ పళ్ళు)</span><span lang="en"><b>Front bucket:</b> cutter kit (bucket teeth)</span></li>
+    <li><span lang="te"><b>బ్రేక్, ట్రాన్స్‌మిషన్:</b> బ్రేక్ సీల్స్, ఫ్రిక్షన్ ప్లేట్లు</span><span lang="en"><b>Brakes and transmission:</b> brake seals, friction plates</span></li>
+    <li><span lang="te"><b>టైర్లు, యాక్సిల్:</b> టైర్లు, బేరింగ్లు</span><span lang="en"><b>Tyres and axles:</b> tyres, bearings</span></li>
+    <li><span lang="te"><b>క్యాబిన్:</b> ఇగ్నిషన్ స్విచ్, గేర్ లివర్, ల్యాంపులు</span><span lang="en"><b>Cab:</b> ignition switch, gear lever, lamps</span></li>
+    <li><span lang="te"><b>బ్యాక్‌హో:</b> పిన్లు, బుష్‌లు</span><span lang="en"><b>Backhoe:</b> pins and bushes</span></li>
+    <li><span lang="te"><b>స్టెబిలైజర్ కాళ్ళు:</b> క్యాప్‌లు, పిన్లు</span><span lang="en"><b>Stabiliser legs:</b> caps and pins</span></li>
+   </ol>
+  </div>
+  <div class="head" style="margin-top:36px"><h2><span lang="te">మా దగ్గర దొరికేవి</span><span lang="en">What we stock</span></h2></div>
   <div class="cats" id="cats"></div>
  </div>
 </section>
