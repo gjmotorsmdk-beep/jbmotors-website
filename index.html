@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GJ Motors website</title>
-<meta name="claude:search" content="Bilingual Telugu and English website for a JCB 3DX spare parts shop. Visitors check stock and 20% offer prices for about 600 parts, search by part number, and send a part photo that is matched against the shop's part pictures before it goes to WhatsApp with the machine model and year. Yellow and black construction-machine look with product photos, like a local auto parts store site.">
+<meta name="claude:search" content="Bilingual Telugu and English website for a JCB 3DX spare parts shop. Visitors check stock and MRP prices for about 600 parts, search by part number, and send a part photo that is matched against the shop's part pictures before it goes to WhatsApp with the machine model and year. Yellow and black construction-machine look with product photos, like a local auto parts store site.">
 <meta name="description" content="GJ Motors, Medak: genuine JCB 3DX spare parts, oils, cutter kits and tyres. Send a part photo on WhatsApp for price and stock. WhatsApp open 24/7.">
 <meta property="og:title" content="GJ Motors | JCB 3DX spare parts, Medak">
 <meta property="og:description" content="Genuine JCB 3DX parts, oils, cutter kits and tyres. Send a part photo on WhatsApp: +91 83283 68878.">
@@ -92,6 +92,7 @@ nav a{text-decoration:none}nav a:hover{color:var(--r)}
 .ob{border:3px solid var(--y);border-radius:18px;padding:20px 22px;display:flex;gap:16px;align-items:center}
 .ob b{font:clamp(48px,6vw,72px)/1 Anton,sans-serif;color:var(--y);flex:none}
 .ob span{font-weight:600;font-size:17px}
+.ml{color:var(--mute);font-size:13px;font-weight:600;margin-left:6px}
 
 /* parts */
 .parts{background:var(--bg)}
@@ -216,7 +217,6 @@ footer{background:#000;color:#aaa;padding:22px max(5vw,16px);font-size:14px;text
   <a class="logo" href="#top" aria-label="GJ Motors"><img src="img/logo.png" alt="GJ Motors logo" width="388" height="108"></a>
   <nav>
    <a href="#parts"><span lang="te">భాగాలు</span><span lang="en">Parts</span></a>
-   <a href="#offer"><span lang="te">ఆఫర్</span><span lang="en">Offer</span></a>
    <a href="#search"><span lang="te">స్టాక్ చూడండి</span><span lang="en">Check stock</span></a>
    <a href="#send"><span lang="te">ఫోటో పంపండి</span><span lang="en">Send photo</span></a>
    <a href="#contact"><span lang="te">చిరునామా</span><span lang="en">Contact</span></a>
@@ -250,29 +250,17 @@ footer{background:#000;color:#aaa;padding:22px max(5vw,16px);font-size:14px;text
    <div class="pc p1"><img src="img/fuel-filter-hand-pump.webp" alt=""></div>
    <div class="pc p3"><img src="img/transmission-overhaul-kit.webp" alt=""></div>
    <div class="pc p2"><img src="img/water-pump.webp" alt=""></div>
-   <div class="badge"><b>32%</b><small><span lang="te">కట్టర్ కిట్లు,<br>టైర్లపై తగ్గింపు</span><span lang="en">off cutter kits<br>and tyres</span></small></div>
   </div>
  </div>
 </section>
 <div class="stripe"></div>
-
-<section class="offer band" id="offer">
- <div class="w ogrid">
-  <div>
-   <h2><span lang="te">క్రిస్మస్ & న్యూ ఇయర్ ఆఫర్</span><span lang="en">Christmas and New Year offer</span></h2>
-   <p><span lang="te">ఆఫర్ ముగిసేలోపు షాప్‌కి రండి లేదా WhatsApp లో ఆర్డర్ చెప్పండి.</span><span lang="en">Visit the shop or tell us your order on WhatsApp while the offer lasts.</span></p>
-  </div>
-  <div class="ob"><b>20%</b><span><span lang="te">వరకు తగ్గింపు: విడి భాగాలు, ఆయిల్స్</span><span lang="en">Up to 20% off spare parts and oils</span></span></div>
-  <div class="ob"><b>32%</b><span><span lang="te">ఫ్లాట్ తగ్గింపు: JCB కట్టర్ కిట్లు, టైర్లు</span><span lang="en">Flat 32% off JCB cutter kits and tyres</span></span></div>
- </div>
-</section>
 
 <section class="parts band" id="parts">
  <div class="w">
   <div class="head">
    <div>
     <h2><span lang="te">ఎక్కువగా అడిగే భాగాలు</span><span lang="en">Popular parts</span></h2>
-    <p><span lang="te">అన్నీ JCB 3DX కి సరిపోతాయి. ధరలు ఇప్పటి ఆఫర్ ధరలు, MRP పై 20% తగ్గింపుతో.</span><span lang="en">All fit the JCB 3DX. Prices shown are today's offer prices, 20% off MRP.</span></p>
+    <p><span lang="te">అన్నీ JCB 3DX కి సరిపోతాయి. ధరలు MRP ప్రకారం.</span><span lang="en">All fit the JCB 3DX. Prices shown are MRP.</span></p>
    </div>
    <a class="btn dk" href="#search"><span lang="te">621 భాగాల స్టాక్ చూడండి</span><span lang="en">Check stock of 621 parts</span></a>
   </div>
@@ -293,7 +281,7 @@ footer{background:#000;color:#aaa;padding:22px max(5vw,16px);font-size:14px;text
   <div class="head">
    <div>
     <h2><span lang="te">స్టాక్, ధర చూడండి</span><span lang="en">Check stock and price</span></h2>
-    <p><span lang="te">మా స్టాక్‌లోని 621 భాగాలు, MRP పై 20% ఆఫర్ ధరతో. పార్ట్ నంబర్ లేదా పేరు టైప్ చేయండి. జాబితాలో లేకపోయినా ఫోటో పంపండి, వెతికి తెప్పిస్తాం.</span><span lang="en">All 621 parts in our stock list, with the 20% offer price on MRP. Type a part number or name. Not in the list? Send a photo anyway and we'll find it.</span></p>
+    <p><span lang="te">మా స్టాక్‌లోని 621 భాగాలు, MRP ధరలతో. పార్ట్ నంబర్ లేదా పేరు టైప్ చేయండి. జాబితాలో లేకపోయినా ఫోటో పంపండి, వెతికి తెప్పిస్తాం.</span><span lang="en">All 621 parts in our stock list, with MRP prices. Type a part number or name. Not in the list? Send a photo anyway and we'll find it.</span></p>
    </div>
   </div>
   <div class="sbox">
@@ -412,7 +400,7 @@ const askMsg=(n,no)=>'Hi GJ Motors, I need '+n+' (Part no. '+no+') for my JCB. P
 const askBtn=(n,no,cls)=>'<button type="button" class="'+cls+'" data-n="'+esc(n)+'" data-no="'+esc(no)+'">'+T('WhatsApp లో అడగండి','Ask on WhatsApp')+'</button>';
 
 document.getElementById('grid').innerHTML=popular.map(([img,n,no,mrp,off])=>
- '<article class="pt"><div class="ph"><img loading="lazy" src="img/'+img+'.webp" alt="'+esc(n)+'"></div><div class="bd"><h3>'+esc(n)+'</h3><span class="no">'+T('పార్ట్ నం. ','Part no. ')+esc(no)+'</span><span class="stk" data-no="'+esc(no)+'"></span><div class="pr"><b>'+inr(off)+'</b><s>MRP '+inr(mrp)+'</s></div>'+askBtn(n,no,'btn wa ask')+'</div></article>').join('');
+ '<article class="pt"><div class="ph"><img loading="lazy" src="img/'+img+'.webp" alt="'+esc(n)+'"></div><div class="bd"><h3>'+esc(n)+'</h3><span class="no">'+T('పార్ట్ నం. ','Part no. ')+esc(no)+'</span><span class="stk" data-no="'+esc(no)+'"></span><div class="pr"><b>'+inr(mrp)+'</b><span class="ml">MRP</span></div>'+askBtn(n,no,'btn wa ask')+'</div></article>').join('');
 
 const cats=[
  ['ఇంజిన్ భాగాలు','Engine parts','గాస్కెట్లు, వాటర్ పంప్, థర్మోస్టాట్, వాల్వ్‌లు','Gaskets, water pumps, thermostats, valves'],
@@ -420,8 +408,8 @@ const cats=[
  ['బ్రేక్ & ట్రాన్స్‌మిషన్','Brake and transmission','బ్రేక్ సీల్స్, ఫ్రిక్షన్ ప్లేట్లు, ఓవర్‌హాల్ కిట్లు','Brake seals, friction plates, overhaul kits'],
  ['ఫిల్టర్లు & ఫ్యూయల్ సిస్టమ్','Filters and fuel system','ఫ్యూయల్ ఫిల్టర్లు, లిఫ్ట్ పంపులు, స్ట్రైనర్లు','Fuel filters, lift pumps, strainers'],
  ['ఆయిల్స్ & గ్రీస్','Oils and grease','ఇంజిన్, హైడ్రాలిక్, ట్రాన్స్‌మిషన్ ఆయిల్స్','Engine, hydraulic and transmission oils',1],
- ['కట్టర్ కిట్లు','Cutter kits','JCB బకెట్ కట్టర్ కిట్లు, ఆఫర్‌లో 32% తగ్గింపు','JCB bucket cutter kits, 32% off now',1],
- ['టైర్లు','Tyres','ముందు, వెనుక టైర్లు, ఆఫర్‌లో 32% తగ్గింపు','Front and rear tyres, 32% off now',1],
+ ['కట్టర్ కిట్లు','Cutter kits','JCB బకెట్ కట్టర్ కిట్లు','JCB bucket cutter kits'],
+ ['టైర్లు','Tyres','ముందు, వెనుక టైర్లు','Front and rear tyres'],
  ['ఎలక్ట్రికల్ భాగాలు','Electrical parts','ఇగ్నిషన్ స్విచ్, ప్రెషర్ స్విచ్, ల్యాంపులు','Ignition switches, pressure switches, lamps']
 ];
 document.getElementById('cats').innerHTML=cats.map(c=>'<div class="cat'+(c[4]?' hot':'')+'"><b>'+T(c[0],c[1])+'</b><span>'+T(c[2],c[3])+'</span></div>').join('');
@@ -432,7 +420,7 @@ const P=[["120/16903","Cab Rubber Mounting",3,422,0],["120/30002","Cotter Pin",5
 const BYNO={};P.forEach(p=>{if(!BYNO[p.no])BYNO[p.no]=p});
 const BYIMG={};P.forEach(p=>{if(p.im>=0)BYIMG[p.im]=p});
 const stk=q=>q>=4?'<span class="stk ok">'+T('స్టాక్ ఉంది','In stock')+'</span>':q>=1?'<span class="stk low">'+T('కొన్నే ఉన్నాయి: '+q,'Only '+q+' left')+'</span>':'<span class="stk no">'+T('స్టాక్ లేదు, అడగండి','Out of stock, ask us')+'</span>';
-const price=m=>m?'<span class="pp"><b>'+inr(Math.round(m*0.8))+'</b><s>MRP '+inr(m)+'</s></span>':'<span class="pp">'+T('ధర అడగండి','Ask for price')+'</span>';
+const price=m=>m?'<span class="pp"><b>'+inr(m)+'</b> <span class="ml">MRP</span></span>':'<span class="pp">'+T('ధర అడగండి','Ask for price')+'</span>';
 const thumb=p=>'<div class="th">'+(p.im>=0?'<img loading="lazy" src="img/p/p'+String(p.im).padStart(3,'0')+'.webp" alt="">':T('ఫోటో లేదు','No photo'))+'</div>';
 document.querySelectorAll('.stk[data-no]').forEach(el=>{const p=BYNO[el.dataset.no];el.outerHTML=p?stk(p.q):'<span class="stk no">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>'});
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');

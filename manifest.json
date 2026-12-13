@@ -1,7 +1,7 @@
 {
   "name": "GJ Motors - JCB 3DX Parts",
   "short_name": "GJ Motors",
-  "description": "Check stock and offer prices for genuine JCB 3DX parts at GJ Motors, Medak, and send a part photo on WhatsApp.",
+  "description": "Check stock and MRP prices for genuine JCB 3DX parts at GJ Motors, Medak, and send a part photo on WhatsApp.",
   "lang": "te",
   "start_url": "./?source=app",
   "scope": "./",
