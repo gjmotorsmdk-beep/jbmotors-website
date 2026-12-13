@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GJ Motors website</title>
-<meta name="claude:search" content="Bilingual Telugu and English website for a JCB 3DX spare parts shop. Visitors see a labelled machine photo showing where parts fit, check stock and MRP prices for about 600 parts, search by part number, and send a part photo that is matched against the shop's part pictures before it goes to WhatsApp with the machine model and year. Yellow and black construction-machine look with product photos, like a local auto parts store site.">
+<meta name="claude:search" content="Bilingual Telugu and English website for a JCB 3DX spare parts shop. Visitors see a labelled machine photo showing where parts fit, look up the MRP of any part number from a large price list, check stock for about 600 parts, and send a part photo that is matched against the shop's part pictures before it goes to WhatsApp with the machine model and year. Yellow and black construction-machine look with product photos, like a local auto parts store site.">
 <meta name="description" content="GJ Motors, Medak: genuine JCB 3DX spare parts, oils, cutter kits and tyres. Send a part photo on WhatsApp for price and stock. WhatsApp open 24/7.">
 <meta property="og:title" content="GJ Motors | JCB 3DX spare parts, Medak">
 <meta property="og:description" content="Genuine JCB 3DX parts, oils, cutter kits and tyres. Send a part photo on WhatsApp: +91 83283 68878.">
@@ -124,6 +124,9 @@ nav a{text-decoration:none}nav a:hover{color:var(--r)}
 .flist{margin:0;padding:0;list-style:none;counter-reset:f;display:grid;gap:8px}
 .flist li{counter-increment:f;display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:1.45}
 .flist li::before{content:counter(f);flex:none;width:26px;height:26px;border-radius:50%;background:#e5195c;color:#fff;font:700 14px/26px Inter,sans-serif;text-align:center}
+.pl{background:light-dark(#fff6d6,#1d1a10)}
+.sr.np{grid-template-columns:minmax(0,1fr)}
+.stk.na{background:#eceff2;color:#3a3f45}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .cat{background:var(--card);border-radius:16px;padding:18px 20px;border:1px solid var(--line)}
 .cat b{display:block;font-size:19px;margin-bottom:4px}
@@ -225,6 +228,7 @@ footer{background:#000;color:#aaa;padding:22px max(5vw,16px);font-size:14px;text
   <a class="logo" href="#top" aria-label="GJ Motors"><img src="img/logo.png" alt="GJ Motors logo" width="388" height="108"></a>
   <nav>
    <a href="#parts"><span lang="te">భాగాలు</span><span lang="en">Parts</span></a>
+   <a href="#price"><span lang="te">ధర చూడండి</span><span lang="en">Price lookup</span></a>
    <a href="#search"><span lang="te">స్టాక్ చూడండి</span><span lang="en">Check stock</span></a>
    <a href="#send"><span lang="te">ఫోటో పంపండి</span><span lang="en">Send photo</span></a>
    <a href="#contact"><span lang="te">చిరునామా</span><span lang="en">Contact</span></a>
@@ -274,6 +278,22 @@ footer{background:#000;color:#aaa;padding:22px max(5vw,16px);font-size:14px;text
   </div>
   <div class="grid" id="grid"></div>
   <p class="note"><span lang="te">స్టాక్, తాజా ధర కోసం WhatsApp చేయండి.</span><span lang="en">Message us on WhatsApp to confirm stock and today's price.</span></p>
+ </div>
+</section>
+
+<section class="band pl" id="price">
+ <div class="w">
+  <div class="head">
+   <div>
+    <h2><span lang="te">పార్ట్ నంబర్‌తో ధర చూడండి</span><span lang="en">Look up any part number</span></h2>
+    <p><span lang="te">JCB పార్ట్ నంబర్ టైప్ చేయండి. వివరణ, MRP, స్టాక్ వెంటనే కనిపిస్తాయి. ధరలు అక్టోబర్ 2026 నాటివి.</span><span lang="en">Type a JCB part number to see its description, MRP and stock. Prices as of October 2026.</span></p>
+   </div>
+  </div>
+  <div class="sbox">
+   <input id="pq" type="search" autocomplete="off" autocapitalize="characters" aria-label="Part number" placeholder="320/02617, 333/Y4500">
+   <span class="cnt" id="pcnt"></span>
+  </div>
+  <div class="slist" id="plist"></div>
  </div>
 </section>
 
@@ -461,6 +481,37 @@ const draw=()=>{
 q.addEventListener('input',()=>{shown=24;draw()});
 more.addEventListener('click',()=>{shown+=48;draw()});
 draw();
+const PN=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const STOCK={};P.forEach(p=>{const k=PN(p.no);if(!(k in STOCK))STOCK[k]=p});
+const pq=document.getElementById('pq'),plist=document.getElementById('plist'),pcnt=document.getElementById('pcnt');
+let PIDX=null;const PCACHE={};let pseq=0;
+const pget=async u=>{if(!PCACHE[u]){PCACHE[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});PCACHE[u].catch(()=>{delete PCACHE[u]})}return PCACHE[u]};
+const pmsg=(te,en)=>{plist.innerHTML='<div class="empty">'+T(te,en)+'</div>'};
+const plook=async()=>{
+ const my=++pseq,k=PN(pq.value);pcnt.textContent='';
+ if(k.length<3){plist.innerHTML='';if(k.length)pmsg('కనీసం 3 అక్షరాలు టైప్ చేయండి.','Type at least 3 characters.');return}
+ plist.innerHTML='<p><span class="spin"></span>'+T('వెతుకుతున్నాం...','Searching...')+'</p>';
+ try{
+  if(!PIDX)PIDX=await pget('pl/index.json');
+  const PK=Object.keys(PIDX);
+  let shards=PK.filter(s=>k.startsWith(s));
+  if(!shards.length)shards=PK.filter(s=>s.startsWith(k));
+  if(shards.length>4){if(my===pseq)pmsg('ఇంకా కొన్ని అంకెలు టైప్ చేయండి.','Type a few more characters.');return}
+  const data=(await Promise.all([...new Set(shards.map(s=>PIDX[s]))].map(f=>pget('pl/'+f+'.json')))).flat();
+  if(my!==pseq)return;
+  const seen=new Set(),hits=[];
+  for(const r of data){const a=PN(r[0]),b=r[3]?PN(r[3]):'';if((a.startsWith(k)||(b&&b.startsWith(k)))&&!seen.has(r[0]+'|'+r[1])){seen.add(r[0]+'|'+r[1]);hits.push(r)}}
+  hits.sort((x,y)=>(PN(x[0])===k?0:1)-(PN(y[0])===k?0:1)||x[0].localeCompare(y[0]));
+  pcnt.innerHTML=T(hits.length+' భాగాలు',hits.length+' parts');
+  if(!hits.length){pmsg('ఈ నంబర్ ధరల జాబితాలో లేదు. ఫోటో పంపండి, వెతికి చెప్తాం.','This number is not in our price list. Send a photo and we will find it.');return}
+  plist.innerHTML=hits.slice(0,30).map(([no,d,m,alt])=>{
+   const st=STOCK[PN(no)];const img=st&&st.im>=0;
+   return '<div class="sr'+(img?'':' np')+'">'+(img?thumb(st):'')+'<div><b>'+esc(d||no)+'</b><code>'+esc(no)+(alt?' · '+esc(alt):'')+'</code><div class="meta">'+(st?stk(st.q):'<span class="stk na">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>')+price(m)+'</div></div><button type="button" class="ask2" data-n="'+esc(d||no)+'" data-no="'+esc(no)+'">'+T('WhatsApp లో అడగండి','Ask on WhatsApp')+'</button></div>';
+  }).join('')+(hits.length>30?'<div class="empty">'+T('ఇంకా '+(hits.length-30)+' ఉన్నాయి. పూర్తి నంబర్ టైప్ చేయండి.',(hits.length-30)+' more. Type the full number to narrow it down.')+'</div>':'');
+ }catch(x){if(my===pseq)pmsg('ధరల జాబితా తెరవలేకపోయాం. మళ్ళీ ప్రయత్నించండి లేదా WhatsApp చేయండి.','Could not load the price list. Try again or ask us on WhatsApp.')}
+};
+let ptm;pq.addEventListener('input',()=>{clearTimeout(ptm);ptm=setTimeout(plook,250)});
+
 
 
 const yr=document.getElementById('yr');
