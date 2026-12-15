@@ -248,7 +248,7 @@ footer{background:#000;color:#aaa;padding:22px max(5vw,16px);font-size:14px;text
   <button id="inst" class="inst" type="button" hidden><span lang="te">యాప్ పొందండి</span><span lang="en">Get app</span></button>
  </div>
 </header>
-<div class="ostrip" role="note"><span lang="te"><b>20% తగ్గింపు</b> ప్రతి భాగంపై, 31 డిసెంబర్ 2026 వరకు మాత్రమే</span><span lang="en"><b>20% off</b> every part, valid until 31 December 2026</span></div>
+<div class="ostrip" role="note"><span lang="te"><b>20% తగ్గింపు</b> ప్రతి భాగంపై, ఎంచుకున్న భాగాలపై <b>32%</b>, 31 డిసెంబర్ 2026 వరకు మాత్రమే</span><span lang="en"><b>20% off</b> every part, <b>32% off</b> selected parts, valid until 31 December 2026</span></div>
 
 <main id="top">
 <section class="hero band">
@@ -460,15 +460,17 @@ const popular=[
 ];
 const inr=n=>'₹'+n.toLocaleString('en-IN');
 const OFFER=Date.now()<Date.parse('2027-01-01T00:00:00+05:30');
-const dp=m=>Math.round(m*0.8);
-const offTag='<span class="off">20% OFF</span>';
+const P32=new Set(['335Y1458','334Y8787']);
+const pct=no=>P32.has(String(no||'').toUpperCase().replace(/[^A-Z0-9]/g,''))?32:20;
+const dp=(m,no)=>Math.round(m*(100-pct(no))/100);
+const offTag=no=>'<span class="off">'+pct(no)+'% OFF</span>';
 if(!OFFER)document.querySelectorAll('.ostrip').forEach(e=>e.remove());
 const askMsg=(n,no)=>'Hi GJ Motors, I need '+n+' (Part no. '+no+') for my JCB. Please tell me the price and stock.';
 const addBtn=(n,no,m)=>'<button type="button" class="add" data-add="'+esc(no)+'" data-an="'+esc(n)+'" data-am="'+(m==null?'':m)+'">'+T('+ కార్ట్‌లో వేయండి','+ Add to cart')+'</button>';
 const askBtn=(n,no,cls)=>'<button type="button" class="'+cls+'" data-n="'+esc(n)+'" data-no="'+esc(no)+'">'+T('WhatsApp లో అడగండి','Ask on WhatsApp')+'</button>';
 
 document.getElementById('grid').innerHTML=popular.map(([img,n,no,mrp,off])=>
- '<article class="pt"><div class="ph"><img loading="lazy" src="img/'+img+'.webp" alt="'+esc(n)+'"></div><div class="bd"><h3>'+esc(n)+'</h3><span class="no">'+T('పార్ట్ నం. ','Part no. ')+esc(no)+'</span><span class="stk" data-no="'+esc(no)+'"></span><div class="pr">'+(OFFER?'<b>'+inr(dp(mrp))+'</b><s>MRP '+inr(mrp)+'</s>'+offTag:'<b>'+inr(mrp)+'</b><span class="ml">MRP</span>')+'</div>'+addBtn(n,no,mrp)+askBtn(n,no,'btn wa ask')+'</div></article>').join('');
+ '<article class="pt"><div class="ph"><img loading="lazy" src="img/'+img+'.webp" alt="'+esc(n)+'"></div><div class="bd"><h3>'+esc(n)+'</h3><span class="no">'+T('పార్ట్ నం. ','Part no. ')+esc(no)+'</span><span class="stk" data-no="'+esc(no)+'"></span><div class="pr">'+(OFFER?'<b>'+inr(dp(mrp,no))+'</b><s>MRP '+inr(mrp)+'</s>'+offTag(no):'<b>'+inr(mrp)+'</b><span class="ml">MRP</span>')+'</div>'+addBtn(n,no,mrp)+askBtn(n,no,'btn wa ask')+'</div></article>').join('');
 
 const cats=[
  ['ఇంజిన్ భాగాలు','Engine parts','గాస్కెట్లు, వాటర్ పంప్, థర్మోస్టాట్, వాల్వ్‌లు','Gaskets, water pumps, thermostats, valves'],
@@ -488,10 +490,10 @@ const P=[["120/16903","Cab Rubber Mounting",3,422,0],["120/30002","Cotter Pin",5
 const BYNO={};P.forEach(p=>{if(!BYNO[p.no])BYNO[p.no]=p});
 const BYIMG={};P.forEach(p=>{if(p.im>=0)BYIMG[p.im]=p});
 const stk=q=>q>=4?'<span class="stk ok">'+T('స్టాక్ ఉంది','In stock')+'</span>':q>=1?'<span class="stk low">'+T('కొన్నే ఉన్నాయి: '+q,'Only '+q+' left')+'</span>':'<span class="stk no">'+T('స్టాక్ లేదు, అడగండి','Out of stock, ask us')+'</span>';
-const price=m=>m?(OFFER?'<span class="pp"><b>'+inr(dp(m))+'</b><s>MRP '+inr(m)+'</s>'+offTag+'</span>':'<span class="pp"><b>'+inr(m)+'</b> <span class="ml">MRP</span></span>'):'<span class="pp">'+T('ధర అడగండి','Ask for price')+'</span>';
+const price=(m,no)=>m?(OFFER?'<span class="pp"><b>'+inr(dp(m,no))+'</b><s>MRP '+inr(m)+'</s>'+offTag(no)+'</span>':'<span class="pp"><b>'+inr(m)+'</b> <span class="ml">MRP</span></span>'):'<span class="pp">'+T('ధర అడగండి','Ask for price')+'</span>';
 const OIL={"4000/2500":{"15":558,"20":562,"210":541,"5":556},"4000/4300":{"20":567},"4000/4500":{"5":532,"20":521,"210":511},"4000/4600":{"5":566,"20":554,"210":544},"4000/4700":{"20":706,"210":693},"4001/3200":{"3":544,"15":532,"210":522},"4001/3700":{"15":537,"210":527,"3":550},"4002/3000":{"20":477,"210":457,"50":466}};
 const oilOf=no=>{const x=String(no).replace(/\s/g,'').match(/^(\d{4}\/\d{4})-0*(\d+)$/);if(!x||!OIL[x[1]])return null;const L=+x[2],per=OIL[x[1]][L];return per?{L,per}:null};
-const pr=(no,m)=>{const o=oilOf(no);if(!o)return price(m);return price(o.L*o.per)+'<span class="lt">'+T(o.L+' లీటర్ ప్యాక్ (లీటర్ '+inr(o.per)+')',o.L+' litre pack ('+inr(o.per)+' per litre)')+'</span>'};
+const pr=(no,m)=>{const o=oilOf(no);if(!o)return price(m,no);return price(o.L*o.per,no)+'<span class="lt">'+T(o.L+' లీటర్ ప్యాక్ (లీటర్ '+inr(o.per)+')',o.L+' litre pack ('+inr(o.per)+' per litre)')+'</span>'};
 const thumb=p=>'<div class="th">'+(p.im>=0?'<img loading="lazy" src="img/p/p'+String(p.im).padStart(3,'0')+'.webp" alt="">':T('ఫోటో లేదు','No photo'))+'</div>';
 document.querySelectorAll('.stk[data-no]').forEach(el=>{const p=BYNO[el.dataset.no];el.outerHTML=p?stk(p.q):'<span class="stk no">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>'});
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -652,20 +654,20 @@ let cart=[];try{cart=JSON.parse(localStorage.getItem(CK)||'[]');if(!Array.isArra
 const saveCart=()=>{try{localStorage.setItem(CK,JSON.stringify(cart))}catch(x){}drawCart()};
 const unitMrp=(no,m)=>{const o=oilOf(no);if(o)return o.L*o.per;const v=Number(m);return v>0?Math.round(v):null};
 const kov=document.getElementById('kov'),klist=document.getElementById('klist'),ksum=document.getElementById('ksum'),kfab=document.getElementById('kfab'),kcnt=document.getElementById('kcnt');
-const totals=()=>{let mrp=0,pay=0,ask=0,qty=0;cart.forEach(i=>{qty+=i.q;if(i.m){mrp+=i.m*i.q;pay+=(OFFER?dp(i.m):i.m)*i.q}else ask++});return{mrp,pay,ask,qty}};
+const totals=()=>{let mrp=0,pay=0,ask=0,qty=0;const ps=new Set();cart.forEach(i=>{qty+=i.q;if(i.m){ps.add(pct(i.no));mrp+=i.m*i.q;pay+=(OFFER?dp(i.m,i.no):i.m)*i.q}else ask++});return{mrp,pay,ask,qty,pl:[...ps].sort().join(' / ')+'%'}};
 const drawCart=()=>{
  const t=totals();kcnt.textContent=t.qty;kfab.hidden=!cart.length;
  if(!cart.length){klist.innerHTML='<p class="empty">'+T('కార్ట్ ఖాళీగా ఉంది. భాగాల దగ్గర "కార్ట్‌లో వేయండి" నొక్కండి.','Your cart is empty. Tap "Add to cart" next to any part.')+'</p>';ksum.innerHTML='';return}
- klist.innerHTML=cart.map((i,x)=>{const ln=i.m?'<b>'+inr((OFFER?dp(i.m):i.m)*i.q)+'</b>'+(OFFER?'<s>'+inr(i.m*i.q)+'</s>':''):'<em>'+T('ధర అడగండి','Ask for price')+'</em>';
+ klist.innerHTML=cart.map((i,x)=>{const ln=i.m?'<b>'+inr((OFFER?dp(i.m,i.no):i.m)*i.q)+'</b>'+(OFFER?'<s>'+inr(i.m*i.q)+'</s>':''):'<em>'+T('ధర అడగండి','Ask for price')+'</em>';
   const o=oilOf(i.no);
-  return '<div class="ki"><div class="kn"><b>'+esc(i.n)+'</b><code>'+esc(i.no)+'</code>'+(o?'<small>'+T(o.L+' లీటర్ ప్యాక్',o.L+' litre pack')+'</small>':'')+(i.m?'<small>'+T('ఒక్కటి: ','Each: ')+inr(OFFER?dp(i.m):i.m)+'</small>':'')+'</div><div class="kq"><button type="button" data-kq="'+x+'" data-d="-1" aria-label="Less">−</button><span>'+i.q+'</span><button type="button" data-kq="'+x+'" data-d="1" aria-label="More">+</button></div><div class="kl">'+ln+'<button type="button" class="kr" data-kr="'+x+'">'+T('తీసివేయండి','Remove')+'</button></div></div>'}).join('');
+  return '<div class="ki"><div class="kn"><b>'+esc(i.n)+'</b><code>'+esc(i.no)+'</code>'+(o?'<small>'+T(o.L+' లీటర్ ప్యాక్',o.L+' litre pack')+'</small>':'')+(i.m?'<small>'+T('ఒక్కటి: ','Each: ')+inr(OFFER?dp(i.m,i.no):i.m)+(OFFER?' ('+pct(i.no)+'% OFF)':'')+'</small>':'')+'</div><div class="kq"><button type="button" data-kq="'+x+'" data-d="-1" aria-label="Less">−</button><span>'+i.q+'</span><button type="button" data-kq="'+x+'" data-d="1" aria-label="More">+</button></div><div class="kl">'+ln+'<button type="button" class="kr" data-kr="'+x+'">'+T('తీసివేయండి','Remove')+'</button></div></div>'}).join('');
  ksum.innerHTML='<div><span>'+T('MRP మొత్తం','MRP total')+'</span><span>'+inr(t.mrp)+'</span></div>'
-  +(OFFER?'<div class="kd"><span>'+T('20% తగ్గింపు','20% discount')+'</span><span>− '+inr(t.mrp-t.pay)+'</span></div>':'')
+  +(OFFER?'<div class="kd"><span>'+T(t.pl+' తగ్గింపు',t.pl+' discount')+'</span><span>− '+inr(t.mrp-t.pay)+'</span></div>':'')
   +'<div class="kt"><span>'+T('మీరు చెల్లించాల్సింది','Total to pay')+'</span><span>'+inr(t.pay)+'</span></div>'
   +(t.ask?'<p class="fine">'+T(t.ask+' భాగం(ల) ధర WhatsApp లో చెప్తాం, అవి మొత్తంలో లేవు.',t.ask+' part(s) have no listed price. We will tell you on WhatsApp; they are not in the total.')+'</p>':'')
   +(OFFER?'<p class="fine">'+T('ఆఫర్ 31 డిసెంబర్ 2026 వరకు. స్టాక్ WhatsApp లో నిర్ధారిస్తాం.','Offer valid until 31 December 2026. We confirm stock on WhatsApp.')+'</p>':'<p class="fine">'+T('స్టాక్ WhatsApp లో నిర్ధారిస్తాం.','We confirm stock on WhatsApp.')+'</p>');
 };
-const cartMsg=()=>{const t=totals();return ['Order from website:',...cart.map((i,x)=>(x+1)+'. '+i.n+' (Part no. '+i.no+') x'+i.q+(i.m?' = Rs '+((OFFER?dp(i.m):i.m)*i.q).toLocaleString('en-IN'):' = price to confirm')),'MRP total: Rs '+t.mrp.toLocaleString('en-IN'),OFFER&&'20% discount: Rs '+(t.mrp-t.pay).toLocaleString('en-IN'),'Total to pay: Rs '+t.pay.toLocaleString('en-IN'),'Please confirm stock.'].filter(Boolean)};
+const cartMsg=()=>{const t=totals();return ['Order from website:',...cart.map((i,x)=>(x+1)+'. '+i.n+' (Part no. '+i.no+') x'+i.q+(i.m?' = Rs '+((OFFER?dp(i.m,i.no):i.m)*i.q).toLocaleString('en-IN'):' = price to confirm')),'MRP total: Rs '+t.mrp.toLocaleString('en-IN'),OFFER&&t.pl+' discount: Rs '+(t.mrp-t.pay).toLocaleString('en-IN'),'Total to pay: Rs '+t.pay.toLocaleString('en-IN'),'Please confirm stock.'].filter(Boolean)};
 const openCart=()=>{drawCart();kov.classList.add('on');kov.setAttribute('aria-hidden','false')};
 const closeCart=()=>{kov.classList.remove('on');kov.setAttribute('aria-hidden','true')};
 document.addEventListener('click',e=>{
