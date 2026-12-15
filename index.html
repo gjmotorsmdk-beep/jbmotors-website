@@ -417,7 +417,7 @@ footer{background:#000;color:#aaa;padding:22px max(5vw,16px);font-size:14px;text
   <div class="bt">
    <button class="btn wa" id="cgo" type="submit"><span lang="te">WhatsApp కి వెళ్ళండి</span><span lang="en">Continue to WhatsApp</span></button>
   </div>
-  <div class="go" id="cgw" role="status"><p><span lang="te">వివరాలు సిద్ధం. కింది బటన్ నొక్కి WhatsApp లో పంపండి.</span><span lang="en">Your details are ready. Tap below to send them on WhatsApp.</span></p><a class="btn wa" id="cwl"><span lang="te">WhatsApp తెరవండి</span><span lang="en">Open WhatsApp</span></a></div>
+  <div class="go" id="cgw" role="status"><p><span lang="te">WhatsApp తెరుచుకుంటోంది. తెరుచుకోకపోతే కింది బటన్ నొక్కండి.</span><span lang="en">Opening WhatsApp. If it doesn't open, tap below.</span></p><a class="btn wa" id="cwl"><span lang="te">WhatsApp తెరవండి</span><span lang="en">Open WhatsApp</span></a></div>
  </form>
 </div>
 
@@ -587,9 +587,10 @@ form.addEventListener('submit',async e=>{
   try{if(navigator.canShare({files:[file]})){await navigator.share({files:[file],text:msg});dmsg.innerHTML=T('పంపినందుకు ధన్యవాదాలు! త్వరలో WhatsApp లో జవాబిస్తాం.','Thank you! We will reply on WhatsApp soon.');done.classList.add('on');return}}
   catch(x){if(x&&x.name==='AbortError')return}
  }
- dmsg.innerHTML=file?T('కింది బటన్ నొక్కండి. WhatsApp తెరుచుకున్నాక జత చేసే (attach) బటన్ నొక్కి ఫోటో పెట్టి పంపండి.','Tap the button below. When WhatsApp opens, tap the attach button, add the photo and send.')
-  :T('కింది బటన్ నొక్కి WhatsApp లో పంపండి.','Tap the button below to send it on WhatsApp.');
+ dmsg.innerHTML=file?T('WhatsApp తెరుచుకుంటోంది. అక్కడ జత చేసే (attach) బటన్ నొక్కి ఫోటో పెట్టి పంపండి. తెరుచుకోకపోతే కింది బటన్ నొక్కండి.','Opening WhatsApp. There, tap the attach button, add the photo and send. If it doesn\'t open, tap below.')
+  :T('WhatsApp తెరుచుకుంటోంది. తెరుచుకోకపోతే కింది బటన్ నొక్కండి.','Opening WhatsApp. If it doesn\'t open, tap below.');
  done.classList.add('on');done.scrollIntoView({block:'nearest'});
+ location.href=wa(msg);
 });
 const cov=document.getElementById('cov'),cf=document.getElementById('cf'),cgo=document.getElementById('cgo'),cerr=document.getElementById('cerr'),cpi=document.getElementById('cpi');
 const cnm=document.getElementById('cnm'),cph=document.getElementById('cph'),cvl=document.getElementById('cvl');
@@ -620,7 +621,9 @@ cf.addEventListener('submit',e=>{
  if(!/^[6-9]\d{9}$/.test(p)){cerr.innerHTML=T('దయచేసి 10 అంకెల మొబైల్ నంబర్ రాయండి.','Please enter a 10-digit mobile number.');cph.focus();return}
  try{localStorage.setItem('gj-cust',JSON.stringify({n,p,v:vl}))}catch(x){}
  const msg=['GJ Motors enquiry','Name: '+n,'Phone: +91 '+p,vl&&'Village/Town: '+vl,askPart&&'Part: '+askPart.n+' (Part no. '+askPart.no+')',askPart?'Please tell me the price and stock.':'I have a question about JCB parts.'].filter(Boolean).join('\n');
- cwl.href=wa(msg);cgw.classList.add('on');cwl.focus();
+ cwl.href=wa(msg);cgw.classList.add('on');
+ location.href=wa(msg);
+ setTimeout(closeAsk,1500);
 });
 cwl.addEventListener('click',()=>{if(cwl.getAttribute('href'))setTimeout(closeAsk,300)});
 }
