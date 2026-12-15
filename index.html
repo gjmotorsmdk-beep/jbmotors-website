@@ -217,6 +217,14 @@ footer{background:#000;color:#aaa;padding:22px max(5vw,16px);font-size:14px;text
 .ov .bt{display:flex;gap:10px;flex-wrap:wrap}
 .ov .bt .btn{flex:1 1 180px}
 .ov #cerr{color:#b3123f;font-weight:600;font-size:15px;margin:0;min-height:0}
+.add{border:2px solid #121212;background:#ffd23f;color:#121212;font-family:inherit;font-weight:700;font-size:13px;line-height:1.1;border-radius:8px;padding:7px 10px;cursor:pointer;min-height:36px}.add.ok{background:#1fa855;border-color:#1fa855;color:#fff}.pt .add{width:100%;margin:10px 0 8px;min-height:44px;font-size:15px}
+.kfab{position:fixed;left:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:#121212;color:#fff;border-radius:31px;padding:0 18px 0 14px;height:62px;font-family:inherit;font-weight:700;font-size:16px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.3)}.kfab[hidden]{display:none}.kfab svg{width:28px;height:28px;fill:#ffd23f}.kfab b{background:#d62828;color:#fff;border-radius:12px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}.kfab.pop{animation:kpop .4s}@keyframes kpop{50%{transform:scale(1.12)}}
+.kp{background:var(--bg,#fff);color:inherit;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;border:3px solid #121212;border-radius:20px;padding:22px;position:relative}.kp h3{margin:0 0 12px}.kp .x{position:absolute;top:14px;right:16px;margin:0}
+.ki{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.12)}.kn b{display:block}.kn code{font-size:13px;opacity:.75}.kn small{display:block;font-size:12px;opacity:.75}
+.kq{display:flex;align-items:center;gap:8px}.kq button{width:36px;height:36px;border-radius:50%;border:2px solid #121212;background:transparent;color:inherit;font-family:inherit;font-weight:700;font-size:18px;line-height:1;cursor:pointer}.kq span{min-width:20px;text-align:center;font-weight:700}
+.kl{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.kl b{font:20px/1 Anton,sans-serif}.kl s{opacity:.6;font-size:13px}.kl em{font-style:normal;font-weight:600}.kr{margin-left:auto;border:0;background:none;color:#d62828;font-weight:600;cursor:pointer;font-family:inherit;text-decoration:underline}
+.ksum{margin-top:12px}.ksum>div{display:flex;justify-content:space-between;padding:4px 0;font-weight:600}.ksum .kd{color:#1a8a44}.ksum .kt{font-size:20px;border-top:2px solid #121212;margin-top:6px;padding-top:8px}.ksum .kt span:last-child{font:26px/1 Anton,sans-serif}
+.kb{display:grid;gap:10px;margin-top:14px}.kb .btn{width:100%;justify-content:center}.kc{border:0;background:none;color:inherit;opacity:.7;text-decoration:underline;cursor:pointer;font-family:inherit;padding:6px}
 .float{border:0;cursor:pointer;padding:0;position:fixed;right:16px;bottom:16px;z-index:30;width:62px;height:62px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .float svg{width:34px;height:34px;fill:#fff}
 </style>
@@ -404,6 +412,16 @@ footer{background:#000;color:#aaa;padding:22px max(5vw,16px);font-size:14px;text
 
 <footer>© 2026 GJ Motors, Medak. <span lang="te">JCB 3DX విడి భాగాలు, ఆయిల్స్, కట్టర్ కిట్లు, టైర్లు.</span><span lang="en">JCB 3DX spare parts, oils, cutter kits and tyres.</span></footer>
 
+<button type="button" class="kfab" id="kfab" hidden aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 4l.4 2H21l-2 8H7.4l-.3 1.5H19V17H5.3l.9-4.6L4.1 4H2V2h3.7z"/></svg><span><span lang="te">కార్ట్</span><span lang="en">Cart</span></span><b id="kcnt">0</b></button>
+<div class="ov" id="kov" aria-hidden="true">
+ <div class="kp" role="dialog" aria-modal="true" aria-labelledby="kt">
+  <button type="button" class="x" id="kx" aria-label="Close">&times;</button>
+  <h3 id="kt"><span lang="te">మీ కార్ట్</span><span lang="en">Your cart</span></h3>
+  <div id="klist"></div>
+  <div class="ksum" id="ksum"></div>
+  <div class="kb"><button type="button" class="btn wa" id="kgo"><span lang="te">WhatsApp లో ఆర్డర్ చేయండి</span><span lang="en">Order on WhatsApp</span></button><button type="button" class="kc" id="kclr"><span lang="te">కార్ట్ ఖాళీ చేయండి</span><span lang="en">Empty cart</span></button></div>
+ </div>
+</div>
 <div class="ov" id="cov" aria-hidden="true">
  <form id="cf" novalidate role="dialog" aria-modal="true" aria-labelledby="ct">
   <button type="button" class="x" id="cx" aria-label="Close">&times;</button>
@@ -446,10 +464,11 @@ const dp=m=>Math.round(m*0.8);
 const offTag='<span class="off">20% OFF</span>';
 if(!OFFER)document.querySelectorAll('.ostrip').forEach(e=>e.remove());
 const askMsg=(n,no)=>'Hi GJ Motors, I need '+n+' (Part no. '+no+') for my JCB. Please tell me the price and stock.';
+const addBtn=(n,no,m)=>'<button type="button" class="add" data-add="'+esc(no)+'" data-an="'+esc(n)+'" data-am="'+(m==null?'':m)+'">'+T('+ కార్ట్‌లో వేయండి','+ Add to cart')+'</button>';
 const askBtn=(n,no,cls)=>'<button type="button" class="'+cls+'" data-n="'+esc(n)+'" data-no="'+esc(no)+'">'+T('WhatsApp లో అడగండి','Ask on WhatsApp')+'</button>';
 
 document.getElementById('grid').innerHTML=popular.map(([img,n,no,mrp,off])=>
- '<article class="pt"><div class="ph"><img loading="lazy" src="img/'+img+'.webp" alt="'+esc(n)+'"></div><div class="bd"><h3>'+esc(n)+'</h3><span class="no">'+T('పార్ట్ నం. ','Part no. ')+esc(no)+'</span><span class="stk" data-no="'+esc(no)+'"></span><div class="pr">'+(OFFER?'<b>'+inr(dp(mrp))+'</b><s>MRP '+inr(mrp)+'</s>'+offTag:'<b>'+inr(mrp)+'</b><span class="ml">MRP</span>')+'</div>'+askBtn(n,no,'btn wa ask')+'</div></article>').join('');
+ '<article class="pt"><div class="ph"><img loading="lazy" src="img/'+img+'.webp" alt="'+esc(n)+'"></div><div class="bd"><h3>'+esc(n)+'</h3><span class="no">'+T('పార్ట్ నం. ','Part no. ')+esc(no)+'</span><span class="stk" data-no="'+esc(no)+'"></span><div class="pr">'+(OFFER?'<b>'+inr(dp(mrp))+'</b><s>MRP '+inr(mrp)+'</s>'+offTag:'<b>'+inr(mrp)+'</b><span class="ml">MRP</span>')+'</div>'+addBtn(n,no,mrp)+askBtn(n,no,'btn wa ask')+'</div></article>').join('');
 
 const cats=[
  ['ఇంజిన్ భాగాలు','Engine parts','గాస్కెట్లు, వాటర్ పంప్, థర్మోస్టాట్, వాల్వ్‌లు','Gaskets, water pumps, thermostats, valves'],
@@ -483,7 +502,7 @@ const draw=()=>{
  const hits=P.filter(p=>!k||norm(p.n+' '+p.no).includes(k));
  cnt.innerHTML=T(hits.length+' భాగాలు',hits.length+' parts');
  more.hidden=hits.length<=shown;
- list.innerHTML=hits.length?hits.slice(0,shown).map(p=>'<div class="sr">'+thumb(p)+'<div><b>'+esc(p.n)+'</b><code>'+esc(p.no)+'</code><div class="meta">'+stk(p.q)+pr(p.no,p.m)+'</div></div><button type="button" class="ask2" data-n="'+esc(p.n)+'" data-no="'+esc(p.no)+'">'+T('WhatsApp లో అడగండి','Ask on WhatsApp')+'</button></div>').join('')
+ list.innerHTML=hits.length?hits.slice(0,shown).map(p=>'<div class="sr">'+thumb(p)+'<div><b>'+esc(p.n)+'</b><code>'+esc(p.no)+'</code><div class="meta">'+stk(p.q)+pr(p.no,p.m)+addBtn(p.n,p.no,p.m)+'</div></div><button type="button" class="ask2" data-n="'+esc(p.n)+'" data-no="'+esc(p.no)+'">'+T('WhatsApp లో అడగండి','Ask on WhatsApp')+'</button></div>').join('')
   :'<div class="empty">'+T('ఈ జాబితాలో లేదు. కింద ఫోటో పంపండి, వెతికి చెప్తాం.','Not in this list. Send a photo below and we will find it.')+' <a href="#send">'+T('ఫోటో పంపండి','Send photo')+'</a></div>';
 };
 q.addEventListener('input',()=>{shown=24;draw()});
@@ -515,7 +534,7 @@ const plook=async()=>{
   if(!hits.length){pmsg('ఈ నంబర్ ధరల జాబితాలో లేదు. ఫోటో పంపండి, వెతికి చెప్తాం.','This number is not in our price list. Send a photo and we will find it.');return}
   plist.innerHTML=hits.slice(0,30).map(([no,d,m,alt])=>{
    const st=STOCK[SK(no)];const img=st&&st.im>=0;
-   return '<div class="sr'+(img?'':' np')+'">'+(img?thumb(st):'')+'<div><b>'+esc(d||no)+'</b><code>'+esc(no)+(alt?' · '+esc(alt):'')+'</code><div class="meta">'+(st?stk(st.q):'<span class="stk na">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>')+pr(no,m)+'<a class="jl" href="https://parts.jcb.com/in/product/'+encodeURIComponent(String(no).replace(/\//g,'-').replace(/\s/g,''))+'" target="_blank" rel="noopener noreferrer">'+T('JCB లో ఫోటో చూడండి','See photo on JCB')+' ↗</a></div></div><button type="button" class="ask2" data-n="'+esc(d||no)+'" data-no="'+esc(no)+'">'+T('WhatsApp లో అడగండి','Ask on WhatsApp')+'</button></div>';
+   return '<div class="sr'+(img?'':' np')+'">'+(img?thumb(st):'')+'<div><b>'+esc(d||no)+'</b><code>'+esc(no)+(alt?' · '+esc(alt):'')+'</code><div class="meta">'+(st?stk(st.q):'<span class="stk na">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>')+pr(no,m)+'<a class="jl" href="https://parts.jcb.com/in/product/'+encodeURIComponent(String(no).replace(/\//g,'-').replace(/\s/g,''))+'" target="_blank" rel="noopener noreferrer">'+T('JCB లో ఫోటో చూడండి','See photo on JCB')+' ↗</a>'+addBtn(d||no,no,m)+'</div></div><button type="button" class="ask2" data-n="'+esc(d||no)+'" data-no="'+esc(no)+'">'+T('WhatsApp లో అడగండి','Ask on WhatsApp')+'</button></div>';
   }).join('')+(hits.length>30?'<div class="empty">'+T('ఇంకా '+(hits.length-30)+' ఉన్నాయి. పూర్తి నంబర్ టైప్ చేయండి.',(hits.length-30)+' more. Type the full number to narrow it down.')+'</div>':'');
  }catch(x){if(my===pseq)pmsg('ధరల జాబితా తెరవలేకపోయాం. మళ్ళీ ప్రయత్నించండి లేదా WhatsApp చేయండి.','Could not load the price list. Try again or ask us on WhatsApp.')}
 };
@@ -594,11 +613,11 @@ form.addEventListener('submit',async e=>{
 });
 const cov=document.getElementById('cov'),cf=document.getElementById('cf'),cgo=document.getElementById('cgo'),cerr=document.getElementById('cerr'),cpi=document.getElementById('cpi');
 const cnm=document.getElementById('cnm'),cph=document.getElementById('cph'),cvl=document.getElementById('cvl');
-let askPart=null,askFrom=null;
+let askPart=null,askFrom=null,askCart=null;
 const phDigits=x=>{let d=x.replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d.startsWith('0'))d=d.slice(1);return d};
 try{const c=JSON.parse(localStorage.getItem('gj-cust')||'{}');cnm.value=c.n||'';cph.value=c.p||'';cvl.value=c.v||''}catch(x){}
 const openAsk=(n,no,from)=>{
- askPart=n?{n,no}:null;askFrom=from;cerr.textContent='';cgw.classList.remove('on');cwl.removeAttribute('href');
+ askPart=n?{n,no}:null;askFrom=from;askCart=null;cerr.textContent='';cgw.classList.remove('on');cwl.removeAttribute('href');
  cpi.innerHTML=n?T('భాగం: ','Part: ')+esc(n)+' <code>'+esc(no)+'</code>':T('ఏ JCB విడి భాగం గురించైనా అడగండి.','Ask us about any JCB part.');
  cov.classList.add('on');cov.setAttribute('aria-hidden','false');
  setTimeout(()=>(cnm.value?(cph.value?cgo:cph):cnm).focus(),30);
@@ -620,12 +639,54 @@ cf.addEventListener('submit',e=>{
  if(!n){cerr.innerHTML=T('దయచేసి మీ పేరు రాయండి.','Please enter your name.');cnm.focus();return}
  if(!/^[6-9]\d{9}$/.test(p)){cerr.innerHTML=T('దయచేసి 10 అంకెల మొబైల్ నంబర్ రాయండి.','Please enter a 10-digit mobile number.');cph.focus();return}
  try{localStorage.setItem('gj-cust',JSON.stringify({n,p,v:vl}))}catch(x){}
- const msg=['GJ Motors enquiry','Name: '+n,'Phone: +91 '+p,vl&&'Village/Town: '+vl,askPart&&'Part: '+askPart.n+' (Part no. '+askPart.no+')',askPart?'Please tell me the price and stock.':'I have a question about JCB parts.'].filter(Boolean).join('\n');
+ const msg=['GJ Motors enquiry','Name: '+n,'Phone: +91 '+p,vl&&'Village/Town: '+vl,...(askCart?askCart:[askPart&&'Part: '+askPart.n+' (Part no. '+askPart.no+')',askPart?'Please tell me the price and stock.':'I have a question about JCB parts.'])].filter(Boolean).join('\n');
  cwl.href=wa(msg);cgw.classList.add('on');
  location.href=wa(msg);
  setTimeout(closeAsk,1500);
 });
 cwl.addEventListener('click',()=>{if(cwl.getAttribute('href'))setTimeout(closeAsk,300)});
+
+/* cart */
+const CK='gj-cart';
+let cart=[];try{cart=JSON.parse(localStorage.getItem(CK)||'[]');if(!Array.isArray(cart))cart=[]}catch(x){cart=[]}
+const saveCart=()=>{try{localStorage.setItem(CK,JSON.stringify(cart))}catch(x){}drawCart()};
+const unitMrp=(no,m)=>{const o=oilOf(no);if(o)return o.L*o.per;const v=Number(m);return v>0?Math.round(v):null};
+const kov=document.getElementById('kov'),klist=document.getElementById('klist'),ksum=document.getElementById('ksum'),kfab=document.getElementById('kfab'),kcnt=document.getElementById('kcnt');
+const totals=()=>{let mrp=0,pay=0,ask=0,qty=0;cart.forEach(i=>{qty+=i.q;if(i.m){mrp+=i.m*i.q;pay+=(OFFER?dp(i.m):i.m)*i.q}else ask++});return{mrp,pay,ask,qty}};
+const drawCart=()=>{
+ const t=totals();kcnt.textContent=t.qty;kfab.hidden=!cart.length;
+ if(!cart.length){klist.innerHTML='<p class="empty">'+T('కార్ట్ ఖాళీగా ఉంది. భాగాల దగ్గర "కార్ట్‌లో వేయండి" నొక్కండి.','Your cart is empty. Tap "Add to cart" next to any part.')+'</p>';ksum.innerHTML='';return}
+ klist.innerHTML=cart.map((i,x)=>{const ln=i.m?'<b>'+inr((OFFER?dp(i.m):i.m)*i.q)+'</b>'+(OFFER?'<s>'+inr(i.m*i.q)+'</s>':''):'<em>'+T('ధర అడగండి','Ask for price')+'</em>';
+  const o=oilOf(i.no);
+  return '<div class="ki"><div class="kn"><b>'+esc(i.n)+'</b><code>'+esc(i.no)+'</code>'+(o?'<small>'+T(o.L+' లీటర్ ప్యాక్',o.L+' litre pack')+'</small>':'')+(i.m?'<small>'+T('ఒక్కటి: ','Each: ')+inr(OFFER?dp(i.m):i.m)+'</small>':'')+'</div><div class="kq"><button type="button" data-kq="'+x+'" data-d="-1" aria-label="Less">−</button><span>'+i.q+'</span><button type="button" data-kq="'+x+'" data-d="1" aria-label="More">+</button></div><div class="kl">'+ln+'<button type="button" class="kr" data-kr="'+x+'">'+T('తీసివేయండి','Remove')+'</button></div></div>'}).join('');
+ ksum.innerHTML='<div><span>'+T('MRP మొత్తం','MRP total')+'</span><span>'+inr(t.mrp)+'</span></div>'
+  +(OFFER?'<div class="kd"><span>'+T('20% తగ్గింపు','20% discount')+'</span><span>− '+inr(t.mrp-t.pay)+'</span></div>':'')
+  +'<div class="kt"><span>'+T('మీరు చెల్లించాల్సింది','Total to pay')+'</span><span>'+inr(t.pay)+'</span></div>'
+  +(t.ask?'<p class="fine">'+T(t.ask+' భాగం(ల) ధర WhatsApp లో చెప్తాం, అవి మొత్తంలో లేవు.',t.ask+' part(s) have no listed price. We will tell you on WhatsApp; they are not in the total.')+'</p>':'')
+  +(OFFER?'<p class="fine">'+T('ఆఫర్ 31 డిసెంబర్ 2026 వరకు. స్టాక్ WhatsApp లో నిర్ధారిస్తాం.','Offer valid until 31 December 2026. We confirm stock on WhatsApp.')+'</p>':'<p class="fine">'+T('స్టాక్ WhatsApp లో నిర్ధారిస్తాం.','We confirm stock on WhatsApp.')+'</p>');
+};
+const cartMsg=()=>{const t=totals();return ['Order from website:',...cart.map((i,x)=>(x+1)+'. '+i.n+' (Part no. '+i.no+') x'+i.q+(i.m?' = Rs '+((OFFER?dp(i.m):i.m)*i.q).toLocaleString('en-IN'):' = price to confirm')),'MRP total: Rs '+t.mrp.toLocaleString('en-IN'),OFFER&&'20% discount: Rs '+(t.mrp-t.pay).toLocaleString('en-IN'),'Total to pay: Rs '+t.pay.toLocaleString('en-IN'),'Please confirm stock.'].filter(Boolean)};
+const openCart=()=>{drawCart();kov.classList.add('on');kov.setAttribute('aria-hidden','false')};
+const closeCart=()=>{kov.classList.remove('on');kov.setAttribute('aria-hidden','true')};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('button[data-add]');
+ if(a){const no=a.dataset.add,n=a.dataset.an||no,m=unitMrp(no,a.dataset.am);const f=cart.find(i=>i.no===no);if(f)f.q++;else cart.push({no,n,m,q:1});saveCart();
+  const old=a.innerHTML;a.innerHTML=T('✓ కార్ట్‌లో ఉంది','✓ Added');a.classList.add('ok');setTimeout(()=>{a.innerHTML=old;a.classList.remove('ok')},1400);kfab.classList.remove('pop');void kfab.offsetWidth;kfab.classList.add('pop');return}
+ const q=e.target.closest('button[data-kq]');
+ if(q){const i=cart[+q.dataset.kq];if(i){i.q+=+q.dataset.d;if(i.q<1)cart.splice(+q.dataset.kq,1)}saveCart();return}
+ const r=e.target.closest('button[data-kr]');
+ if(r){cart.splice(+r.dataset.kr,1);saveCart();return}
+});
+kfab.addEventListener('click',openCart);
+document.getElementById('kx').addEventListener('click',closeCart);
+kov.addEventListener('click',e=>{if(e.target===kov)closeCart()});
+document.getElementById('kclr').addEventListener('click',()=>{cart=[];saveCart()});
+document.getElementById('kgo').addEventListener('click',e=>{
+ if(!cart.length)return;closeCart();openAsk('','',kfab);askCart=cartMsg();
+ const t=totals();cpi.innerHTML=T('కార్ట్: '+t.qty+' భాగాలు, మొత్తం ','Cart: '+t.qty+' parts, total ')+inr(t.pay);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&kov.classList.contains('on'))closeCart()});
+drawCart();
 }
 </script>
 <div id="ih" class="ih" role="dialog" aria-label="Install the GJ Motors app" hidden>
