@@ -460,7 +460,7 @@ const popular=[
 ];
 const inr=n=>'₹'+n.toLocaleString('en-IN');
 const OFFER=Date.now()<Date.parse('2027-01-01T00:00:00+05:30');
-const P32=new Set(['335Y1458','334Y8787']);
+const P32=new Set(['335Y1458','334Y8787','334Y8793B']);
 const pct=no=>P32.has(String(no||'').toUpperCase().replace(/[^A-Z0-9]/g,''))?32:20;
 const dp=(m,no)=>Math.round(m*(100-pct(no))/100);
 const offTag=no=>'<span class="off">'+pct(no)+'% OFF</span>';
