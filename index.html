@@ -127,6 +127,7 @@ nav a{text-decoration:none}nav a:hover{color:var(--r)}
 .pl{background:light-dark(#fff6d6,#1d1a10)}
 .sr.np{grid-template-columns:minmax(0,1fr)}
 .lt{display:block;width:100%;font-size:.78em;opacity:.75;margin-top:2px}.jl{font-size:.85em;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:2px;padding:4px 0}.stk.na{background:#eceff2;color:#3a3f45}
+.sw{display:contents}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .cat{background:var(--card);border-radius:16px;padding:18px 20px;border:1px solid var(--line)}
 .cat b{display:block;font-size:19px;margin-bottom:4px}
@@ -343,7 +344,7 @@ footer{background:#000;color:#aaa;padding:22px max(5vw,16px);font-size:14px;text
   </div>
   <div class="slist" id="list"></div>
   <button class="btn lt more" id="more" type="button" hidden><span lang="te">ఇంకా చూపించు</span><span lang="en">Show more</span></button>
-  <p class="note"><span lang="te">స్టాక్ 11 డిసెంబర్ 2026 నాటిది. కొనే ముందు WhatsApp లో ఒకసారి నిర్ధారించుకోండి.</span><span lang="en">Stock as of 11 December 2026. Please confirm on WhatsApp before you come.</span></p>
+  <p class="note" id="stknote"><span lang="te">స్టాక్ 11 డిసెంబర్ 2026 నాటిది. కొనే ముందు WhatsApp లో ఒకసారి నిర్ధారించుకోండి.</span><span lang="en">Stock as of 11 December 2026. Please confirm on WhatsApp before you come.</span></p>
  </div>
 </section>
 
@@ -495,7 +496,7 @@ const OIL={"4000/2500":{"15":558,"20":562,"210":541,"5":556},"4000/4300":{"20":5
 const oilOf=no=>{const x=String(no).replace(/\s/g,'').match(/^(\d{4}\/\d{4})-0*(\d+)$/);if(!x||!OIL[x[1]])return null;const L=+x[2],per=OIL[x[1]][L];return per?{L,per}:null};
 const pr=(no,m)=>{const o=oilOf(no);if(!o)return price(m,no);return price(o.L*o.per,no)+'<span class="lt">'+T(o.L+' లీటర్ ప్యాక్ (లీటర్ '+inr(o.per)+')',o.L+' litre pack ('+inr(o.per)+' per litre)')+'</span>'};
 const thumb=p=>'<div class="th">'+(p.im>=0?'<img loading="lazy" src="img/p/p'+String(p.im).padStart(3,'0')+'.webp" alt="">':T('ఫోటో లేదు','No photo'))+'</div>';
-document.querySelectorAll('.stk[data-no]').forEach(el=>{const p=BYNO[el.dataset.no];el.outerHTML=p?stk(p.q):'<span class="stk no">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>'});
+document.querySelectorAll('.stk[data-no]').forEach(el=>{const p=BYNO[el.dataset.no];el.outerHTML='<span class="sw" data-sno="'+esc(el.dataset.no)+'">'+(p?stk(p.q):'<span class="stk no">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>')+'</span>'});
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const q=document.getElementById('q'),list=document.getElementById('list'),cnt=document.getElementById('cnt'),more=document.getElementById('more');
 let shown=24;
@@ -541,6 +542,37 @@ const plook=async()=>{
  }catch(x){if(my===pseq)pmsg('ధరల జాబితా తెరవలేకపోయాం. మళ్ళీ ప్రయత్నించండి లేదా WhatsApp చేయండి.','Could not load the price list. Try again or ask us on WhatsApp.')}
 };
 let ptm;pq.addEventListener('input',()=>{clearTimeout(ptm);ptm=setTimeout(plook,250)});
+
+// Live stock: the shop computer reads Tally Prime and saves data/stock.json; the page reads it on open and every 5 minutes.
+const LITRE=/^l(i?t(r|re|er|rs|res|ers)?)?s?\.?$/i;
+const liveKeys=(name,alts)=>{const ks=[];[name].concat(alts||[]).forEach(t=>{t=String(t||'');(t.match(/[A-Za-z0-9]+(?:\/[A-Za-z0-9.\-]+)+/g)||[]).forEach(x=>ks.push(SK(x)));ks.push(SK(t))});return ks.filter(Boolean)};
+const SNAP={};P.forEach(p=>{SNAP[SK(p.no)]=p.q});
+let liveAt=0,liveLoaded=0;
+const fmtTime=(iso,loc)=>new Date(iso).toLocaleString(loc,{timeZone:'Asia/Kolkata',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+const applyLive=d=>{
+ if(!d||!Array.isArray(d.items)||!d.items.length||isNaN(Date.parse(d.updated)))return 0;
+ const TQ={},NEW={};
+ d.items.forEach(it=>{
+  if(!Array.isArray(it))return;
+  const name=it[0],alts=it[1],unit=String(it[3]||'').trim();let q=Number(it[2]);if(!isFinite(q))return;
+  const ks=liveKeys(name,alts);const k=ks.find(x=>STOCK[x]);
+  if(k){const o=oilOf(STOCK[k].no);if(o&&LITRE.test(unit))q=Math.floor(q/o.L);TQ[k]=(TQ[k]||0)+q}
+  else{const m=[name].concat(alts||[]).join(' ').match(/[A-Za-z0-9]+(?:\/[A-Za-z0-9.\-]+)+/);if(m){const nk=SK(m[0]);NEW[nk]=NEW[nk]||{no:m[0],n:String(name),q:0,m:0,im:-1,live:1};NEW[nk].q+=q}}
+ });
+ P.forEach(p=>{const k=SK(p.no);p.q=(k in TQ)?TQ[k]:SNAP[k]});
+ Object.keys(STOCK).forEach(k=>{if(STOCK[k].live)delete STOCK[k]});
+ Object.keys(NEW).forEach(k=>{if(!STOCK[k])STOCK[k]=NEW[k]});
+ draw();
+ document.querySelectorAll('.sw[data-sno]').forEach(el=>{const p=STOCK[SK(el.dataset.sno)];el.innerHTML=p?stk(p.q):'<span class="stk no">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>'});
+ if(PN(pq.value).length>=3)plook();
+ const nt=document.getElementById('stknote');
+ if(nt)nt.innerHTML=T('స్టాక్ చివరి అప్‌డేట్: '+esc(fmtTime(d.updated,'te-IN'))+'. కొనే ముందు WhatsApp లో ఒకసారి నిర్ధారించుకోండి.','Stock last updated: '+esc(fmtTime(d.updated,'en-IN'))+'. Please confirm on WhatsApp before you come.');
+ liveAt=Date.parse(d.updated);return Object.keys(TQ).length;
+};
+const loadLive=()=>{liveLoaded=Date.now();return fetch('data/stock.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Date.parse(d.updated)>=liveAt)applyLive(d)}).catch(()=>{})};
+loadLive();
+setInterval(()=>{if(!document.hidden)loadLive()},300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-liveLoaded>120000)loadLive()});
 
 
 
