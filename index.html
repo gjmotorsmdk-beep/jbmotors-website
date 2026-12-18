@@ -542,7 +542,7 @@ const plook=async()=>{
   if(!hits.length){pmsg('ఈ నంబర్ ధరల జాబితాలో లేదు. ఫోటో పంపండి, వెతికి చెప్తాం.','This number is not in our price list. Send a photo and we will find it.');return}
   plist.innerHTML=hits.slice(0,30).map(([no,d,m,alt])=>{
    const st=STOCK[SK(no)];
-   return '<div class="sr">'+th(picOf(no))+'<div><b>'+esc(d||no)+'</b><code>'+esc(no)+(alt?' · '+esc(alt):'')+'</code><div class="meta">'+(st?stk(st.q):'<span class="stk na">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>')+pr(no,m)+'<a class="jl" href="https://parts.jcb.com/in/product/'+encodeURIComponent(String(no).replace(/\//g,'-').replace(/\s/g,''))+'" target="_blank" rel="noopener noreferrer">'+T('JCB లో ఫోటో చూడండి','See photo on JCB')+' ↗</a>'+addBtn(d||no,no,m)+'</div></div><button type="button" class="ask2" data-n="'+esc(d||no)+'" data-no="'+esc(no)+'">'+T('WhatsApp లో అడగండి','Ask on WhatsApp')+'</button></div>';
+   return '<div class="sr">'+th(picOf(no))+'<div><b>'+esc(d||no)+'</b><code>'+esc(no)+(alt?' · '+esc(alt):'')+'</code><div class="meta">'+(st?stk(st.q):'<span class="stk na">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>')+pr(no,m)+''+addBtn(d||no,no,m)+'</div></div><button type="button" class="ask2" data-n="'+esc(d||no)+'" data-no="'+esc(no)+'">'+T('WhatsApp లో అడగండి','Ask on WhatsApp')+'</button></div>';
   }).join('')+(hits.length>30?'<div class="empty">'+T('ఇంకా '+(hits.length-30)+' ఉన్నాయి. పూర్తి నంబర్ టైప్ చేయండి.',(hits.length-30)+' more. Type the full number to narrow it down.')+'</div>':'');
  }catch(x){if(my===pseq)pmsg('ధరల జాబితా తెరవలేకపోయాం. మళ్ళీ ప్రయత్నించండి లేదా WhatsApp చేయండి.','Could not load the price list. Try again or ask us on WhatsApp.')}
 };
