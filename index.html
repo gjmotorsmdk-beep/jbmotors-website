@@ -150,6 +150,7 @@ nav a{text-decoration:none}nav a:hover{color:var(--r)}
 .sr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
 .th{width:72px;height:72px;border-radius:10px;background:#f3f4f6 center/cover;display:grid;place-items:center;color:#999;font:600 12px Inter,sans-serif;text-align:center}
 .th img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.th img.ph{object-fit:contain;padding:8px}
 .sr b{display:block;font-size:16px;line-height:1.3}
 .sr code{font:600 13px Inter,monospace;color:var(--mute)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
@@ -495,7 +496,13 @@ const price=(m,no)=>m?(OFFER?'<span class="pp"><b>'+inr(dp(m,no))+'</b><s>MRP '+
 const OIL={"4000/2500":{"15":558,"20":562,"210":541,"5":556},"4000/4300":{"20":567},"4000/4500":{"5":532,"20":521,"210":511},"4000/4600":{"5":566,"20":554,"210":544},"4000/4700":{"20":706,"210":693},"4001/3200":{"3":544,"15":532,"210":522},"4001/3700":{"15":537,"210":527,"3":550},"4002/3000":{"20":477,"210":457,"50":466}};
 const oilOf=no=>{const x=String(no).replace(/\s/g,'').match(/^(\d{4}\/\d{4})-0*(\d+)$/);if(!x||!OIL[x[1]])return null;const L=+x[2],per=OIL[x[1]][L];return per?{L,per}:null};
 const pr=(no,m)=>{const o=oilOf(no);if(!o)return price(m,no);return price(o.L*o.per,no)+'<span class="lt">'+T(o.L+' లీటర్ ప్యాక్ (లీటర్ '+inr(o.per)+')',o.L+' litre pack ('+inr(o.per)+' per litre)')+'</span>'};
-const thumb=p=>'<div class="th">'+(p.im>=0?'<img loading="lazy" src="img/p/p'+String(p.im).padStart(3,'0')+'.webp" alt="">':T('ఫోటో లేదు','No photo'))+'</div>';
+const PN=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const SK=no=>{const o=String(no).replace(/\s/g,'').match(/^(\d{4}\/\d{4})-0*(\d+)$/);return o?PN(o[1])+'L'+o[2]:PN(no)};
+const PIC={};P.forEach(p=>{const k=SK(p.no);if(p.im>=0&&!(k in PIC))PIC[k]='img/p/p'+String(p.im).padStart(3,'0')+'.webp'});
+popular.forEach(([img,,no])=>{const k=SK(no);if(!(k in PIC))PIC[k]='img/'+img+'.webp'});
+const picOf=(...nos)=>{for(const x of nos){if(!x)continue;const i=PIC[SK(x)];if(i)return i}return ''};
+const th=src=>'<div class="th">'+(src?'<img loading="lazy" decoding="async" width="72" height="72" src="'+src+'" alt="">':'<img class="ph" loading="lazy" decoding="async" width="72" height="72" src="img/ph.webp" alt="GJ Motors">')+'</div>';
+const thumb=p=>th(picOf(p.no));
 document.querySelectorAll('.stk[data-no]').forEach(el=>{const p=BYNO[el.dataset.no];el.outerHTML='<span class="sw" data-sno="'+esc(el.dataset.no)+'">'+(p?stk(p.q):'<span class="stk no">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>')+'</span>'});
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const q=document.getElementById('q'),list=document.getElementById('list'),cnt=document.getElementById('cnt'),more=document.getElementById('more');
@@ -511,8 +518,6 @@ const draw=()=>{
 q.addEventListener('input',()=>{shown=24;draw()});
 more.addEventListener('click',()=>{shown+=48;draw()});
 draw();
-const PN=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
-const SK=no=>{const o=String(no).replace(/\s/g,'').match(/^(\d{4}\/\d{4})-0*(\d+)$/);return o?PN(o[1])+'L'+o[2]:PN(no)};
 const STOCK={};P.forEach(p=>{const k=SK(p.no);if(!(k in STOCK))STOCK[k]=p});
 const pq=document.getElementById('pq'),plist=document.getElementById('plist'),pcnt=document.getElementById('pcnt');
 let PIDX=null;const PCACHE={};let pseq=0;
@@ -536,8 +541,8 @@ const plook=async()=>{
   pcnt.innerHTML=T(hits.length+' భాగాలు',hits.length+' parts');
   if(!hits.length){pmsg('ఈ నంబర్ ధరల జాబితాలో లేదు. ఫోటో పంపండి, వెతికి చెప్తాం.','This number is not in our price list. Send a photo and we will find it.');return}
   plist.innerHTML=hits.slice(0,30).map(([no,d,m,alt])=>{
-   const st=STOCK[SK(no)];const img=st&&st.im>=0;
-   return '<div class="sr'+(img?'':' np')+'">'+(img?thumb(st):'')+'<div><b>'+esc(d||no)+'</b><code>'+esc(no)+(alt?' · '+esc(alt):'')+'</code><div class="meta">'+(st?stk(st.q):'<span class="stk na">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>')+pr(no,m)+'<a class="jl" href="https://parts.jcb.com/in/product/'+encodeURIComponent(String(no).replace(/\//g,'-').replace(/\s/g,''))+'" target="_blank" rel="noopener noreferrer">'+T('JCB లో ఫోటో చూడండి','See photo on JCB')+' ↗</a>'+addBtn(d||no,no,m)+'</div></div><button type="button" class="ask2" data-n="'+esc(d||no)+'" data-no="'+esc(no)+'">'+T('WhatsApp లో అడగండి','Ask on WhatsApp')+'</button></div>';
+   const st=STOCK[SK(no)];
+   return '<div class="sr">'+th(picOf(no))+'<div><b>'+esc(d||no)+'</b><code>'+esc(no)+(alt?' · '+esc(alt):'')+'</code><div class="meta">'+(st?stk(st.q):'<span class="stk na">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>')+pr(no,m)+'<a class="jl" href="https://parts.jcb.com/in/product/'+encodeURIComponent(String(no).replace(/\//g,'-').replace(/\s/g,''))+'" target="_blank" rel="noopener noreferrer">'+T('JCB లో ఫోటో చూడండి','See photo on JCB')+' ↗</a>'+addBtn(d||no,no,m)+'</div></div><button type="button" class="ask2" data-n="'+esc(d||no)+'" data-no="'+esc(no)+'">'+T('WhatsApp లో అడగండి','Ask on WhatsApp')+'</button></div>';
   }).join('')+(hits.length>30?'<div class="empty">'+T('ఇంకా '+(hits.length-30)+' ఉన్నాయి. పూర్తి నంబర్ టైప్ చేయండి.',(hits.length-30)+' more. Type the full number to narrow it down.')+'</div>':'');
  }catch(x){if(my===pseq)pmsg('ధరల జాబితా తెరవలేకపోయాం. మళ్ళీ ప్రయత్నించండి లేదా WhatsApp చేయండి.','Could not load the price list. Try again or ask us on WhatsApp.')}
 };
