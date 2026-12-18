@@ -296,12 +296,12 @@ footer{background:#000;color:#aaa;padding:22px max(5vw,16px);font-size:14px;text
  <div class="w">
   <div class="head">
    <div>
-    <h2><span lang="te">పార్ట్ నంబర్‌తో ధర చూడండి</span><span lang="en">Look up any part number</span></h2>
-    <p><span lang="te">JCB పార్ట్ నంబర్ టైప్ చేయండి. వివరణ, MRP, 20% తగ్గింపు ధర, స్టాక్ వెంటనే కనిపిస్తాయి. ధరలు అక్టోబర్ 2026 నాటివి. ఆఫర్ 31 డిసెంబర్ 2026 వరకు.</span><span lang="en">Type a JCB part number to see its description, MRP, 20% offer price and stock. Prices as of October 2026. Offer valid until 31 December 2026.</span></p>
+    <h2><span lang="te">పార్ట్ నంబర్ లేదా పేరుతో ధర చూడండి</span><span lang="en">Look up any part by number or name</span></h2>
+    <p><span lang="te">JCB పార్ట్ నంబర్ లేదా భాగం పేరు (ఇంగ్లీష్‌లో) టైప్ చేయండి. ఫోటో, వివరణ, MRP, 20% తగ్గింపు ధర, స్టాక్ వెంటనే కనిపిస్తాయి. ధరలు అక్టోబర్ 2026 నాటివి. ఆఫర్ 31 డిసెంబర్ 2026 వరకు.</span><span lang="en">Type a JCB part number or the part name (for example "seal kit") to see its photo, description, MRP, 20% offer price and stock. Prices as of October 2026. Offer valid until 31 December 2026.</span></p>
    </div>
   </div>
   <div class="sbox">
-   <input id="pq" type="search" autocomplete="off" autocapitalize="characters" aria-label="Part number" placeholder="320/02617, 333/Y4500">
+   <input id="pq" type="search" autocomplete="off" autocapitalize="characters" aria-label="Part number or name" placeholder="320/02617, seal kit, water pump">
    <span class="cnt" id="pcnt"></span>
   </div>
   <div class="slist" id="plist"></div>
@@ -523,27 +523,49 @@ const pq=document.getElementById('pq'),plist=document.getElementById('plist'),pc
 let PIDX=null;const PCACHE={};let pseq=0;
 const pget=async u=>{if(!PCACHE[u]){PCACHE[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});PCACHE[u].catch(()=>{delete PCACHE[u]})}return PCACHE[u]};
 const pmsg=(te,en)=>{plist.innerHTML='<div class="empty">'+T(te,en)+'</div>'};
+const pdraw=(hits,note)=>{
+ pcnt.innerHTML=T(hits.length+' భాగాలు',hits.length+' parts');
+ plist.innerHTML=hits.slice(0,30).map(([no,d,m,alt])=>{
+   const st=STOCK[SK(no)];
+   return '<div class="sr">'+th(picOf(no))+'<div><b>'+esc(d||no)+'</b><code>'+esc(no)+(alt?' · '+esc(alt):'')+'</code><div class="meta">'+(st?stk(st.q):'<span class="stk na">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>')+pr(no,m)+''+addBtn(d||no,no,m)+'</div></div><button type="button" class="ask2" data-n="'+esc(d||no)+'" data-no="'+esc(no)+'">'+T('WhatsApp లో అడగండి','Ask on WhatsApp')+'</button></div>';
+  }).join('')+(hits.length>30?'<div class="empty">'+T('ఇంకా '+(hits.length-30)+' ఉన్నాయి. ఇంకొంచెం టైప్ చేయండి.',(hits.length-30)+' more. Type a little more to narrow it down.')+'</div>':'')+(note||'');
+};
+const pinStock=no=>{const st=STOCK[SK(no)];return st&&st.q>0?0:1};
 const plook=async()=>{
- const my=++pseq,k=PN(pq.value);pcnt.textContent='';
+ const my=++pseq,raw=pq.value,k=PN(raw);pcnt.textContent='';
+ const words=raw.toUpperCase().split(/[\s,]+/).map(PN).filter(Boolean);
  if(k.length<3){plist.innerHTML='';if(k.length)pmsg('కనీసం 3 అక్షరాలు టైప్ చేయండి.','Type at least 3 characters.');return}
  plist.innerHTML='<p><span class="spin"></span>'+T('వెతుకుతున్నాం...','Searching...')+'</p>';
  try{
   if(!PIDX)PIDX=await pget('pl/index.json');
-  const PK=Object.keys(PIDX);
-  let shards=PK.filter(s=>k.startsWith(s));
-  if(!shards.length)shards=PK.filter(s=>s.startsWith(k));
-  if(shards.length>4){if(my===pseq)pmsg('ఇంకా కొన్ని అంకెలు టైప్ చేయండి.','Type a few more characters.');return}
-  const data=(await Promise.all([...new Set(shards.map(s=>PIDX[s]))].map(f=>pget('pl/'+f+'.json')))).flat();
   if(my!==pseq)return;
-  const seen=new Set(),hits=[];
-  for(const r of data){const a=PN(r[0]),b=r[3]?PN(r[3]):'';if((a.startsWith(k)||(b&&b.startsWith(k)))&&!seen.has(r[0]+'|'+r[1])){seen.add(r[0]+'|'+r[1]);hits.push(r)}}
-  hits.sort((x,y)=>(PN(x[0])===k?0:1)-(PN(y[0])===k?0:1)||x[0].localeCompare(y[0]));
-  pcnt.innerHTML=T(hits.length+' భాగాలు',hits.length+' parts');
-  if(!hits.length){pmsg('ఈ నంబర్ ధరల జాబితాలో లేదు. ఫోటో పంపండి, వెతికి చెప్తాం.','This number is not in our price list. Send a photo and we will find it.');return}
-  plist.innerHTML=hits.slice(0,30).map(([no,d,m,alt])=>{
-   const st=STOCK[SK(no)];
-   return '<div class="sr">'+th(picOf(no))+'<div><b>'+esc(d||no)+'</b><code>'+esc(no)+(alt?' · '+esc(alt):'')+'</code><div class="meta">'+(st?stk(st.q):'<span class="stk na">'+T('స్టాక్ అడగండి','Ask for stock')+'</span>')+pr(no,m)+''+addBtn(d||no,no,m)+'</div></div><button type="button" class="ask2" data-n="'+esc(d||no)+'" data-no="'+esc(no)+'">'+T('WhatsApp లో అడగండి','Ask on WhatsApp')+'</button></div>';
-  }).join('')+(hits.length>30?'<div class="empty">'+T('ఇంకా '+(hits.length-30)+' ఉన్నాయి. పూర్తి నంబర్ టైప్ చేయండి.',(hits.length-30)+' more. Type the full number to narrow it down.')+'</div>':'');
+  let hits=[];
+  if(/\d/.test(raw)){
+   const PK=Object.keys(PIDX);
+   let shards=PK.filter(s=>k.startsWith(s));
+   if(!shards.length)shards=PK.filter(s=>s.startsWith(k));
+   if(shards.length>4){pmsg('ఇంకా కొన్ని అంకెలు టైప్ చేయండి.','Type a few more characters.');return}
+   const data=(await Promise.all([...new Set(shards.map(s=>PIDX[s]))].map(f=>pget('pl/'+f+'.json')))).flat();
+   if(my!==pseq)return;
+   const seen=new Set();
+   for(const r of data){const a=PN(r[0]),b=r[3]?PN(r[3]):'';if((a.startsWith(k)||(b&&b.startsWith(k)))&&!seen.has(r[0]+'|'+r[1])){seen.add(r[0]+'|'+r[1]);hits.push(r)}}
+   hits.sort((x,y)=>(PN(x[0])===k?0:1)-(PN(y[0])===k?0:1)||x[0].localeCompare(y[0]));
+  }
+  if(!hits.length){
+   // Search by description (part name): every typed word must appear in the name or number.
+   const ok=(d,no)=>{const h=PN(d)+'|'+PN(no);return words.every(w=>h.includes(w))};
+   const seen=new Set();
+   const quick=P.filter(p=>ok(p.n,p.no)).map(p=>[p.no,p.n,p.m]);
+   quick.forEach(r=>seen.add(PN(r[0])));
+   if(quick.length){quick.sort((x,y)=>pinStock(x[0])-pinStock(y[0])||x[0].localeCompare(y[0]));pdraw(quick,'<p><span class="spin"></span>'+T('పూర్తి ధరల జాబితాలో వెతుకుతున్నాం...','Searching the full price list...')+'</p>')}
+   const data=(await Promise.all([...new Set(Object.values(PIDX))].map(f=>pget('pl/'+f+'.json')))).flat();
+   if(my!==pseq)return;
+   hits=quick.slice();
+   for(const r of data){const key=PN(r[0]);if(!seen.has(key)&&ok(r[1],r[0])){seen.add(key);hits.push(r)}}
+   hits.sort((x,y)=>pinStock(x[0])-pinStock(y[0])||(picOf(x[0])?0:1)-(picOf(y[0])?0:1)||String(x[1]).length-String(y[1]).length||x[0].localeCompare(y[0]));
+   if(!hits.length){pmsg('ఈ నంబర్ లేదా పేరు ధరల జాబితాలో లేదు. ఫోటో పంపండి, వెతికి చెప్తాం.','No part with this number or name in our price list. Send a photo and we will find it.');return}
+  }
+  pdraw(hits);
  }catch(x){if(my===pseq)pmsg('ధరల జాబితా తెరవలేకపోయాం. మళ్ళీ ప్రయత్నించండి లేదా WhatsApp చేయండి.','Could not load the price list. Try again or ask us on WhatsApp.')}
 };
 let ptm;pq.addEventListener('input',()=>{clearTimeout(ptm);ptm=setTimeout(plook,250)});
